@@ -8,7 +8,7 @@ import {tweetsData} from './data.js'
 
  function getFeedHtml(){
     let feedHtml = ``
-    for(let tweet of tweetsData){
+    tweetsData.forEach(function (tweet){
         feedHtml += `<div class="tweet">
                     <div class="tweet-inner">
                         <img src="${tweet.profilePic}" class="profile-pic">
@@ -30,7 +30,7 @@ import {tweetsData} from './data.js'
                     </div>
             </div>
 `
-    }
+    })
     console.log(feedHtml)
  }
 
