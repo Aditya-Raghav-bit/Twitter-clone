@@ -17,12 +17,15 @@ import {tweetsData} from './data.js'
                             <p class="tweet-text">${tweet.tweetText}</p>
                             <div class="tweet-details">
                                 <span class="tweet-detail">
-                                    ${tweet.replies}
+                                <i class="fa-regular fa-comment-dots"></i>
+                                    ${tweet.replies.length}
                                 </span>
                                 <span class="tweet-detail">
+                                <i class="fa-solid fa-heart"></i>
                                     ${tweet.likes}
                                 </span>
                                 <span class="tweet-detail">
+                                <i class="fa-solid fa-retweet"></i>
                                     ${tweet.retweets}
                                 </span>
                             </div>   
@@ -31,7 +34,11 @@ import {tweetsData} from './data.js'
             </div>
 `
     })
-    console.log(feedHtml)
+    return feedHtml
  }
 
- getFeedHtml()
+function render(){
+    document.getElementById('feed').innerHTML = getFeedHtml()
+
+}
+render()
