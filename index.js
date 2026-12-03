@@ -3,8 +3,12 @@ import {tweetsData} from './data.js'
  const tweetBtn = document.getElementById('tweet-btn')
 
  document.addEventListener('click', function(e){
-    console.log(e.target.dataset)
+    if(e.target.dataset.like) handleLikeClick(e.target.dataset.like)
  })
+
+ function handleLikeClick(tweetId){
+    console.log(tweetId)
+ }
 
  function getFeedHtml(){
     let feedHtml = ``
@@ -23,7 +27,7 @@ import {tweetsData} from './data.js'
                                 </span>
                                 <span class="tweet-detail">
                                 <i class="fa-solid fa-heart"
-                                data-heart="${tweet.uuid}"></i>
+                                data-like="${tweet.uuid}"></i>
                                     ${tweet.likes}
                                 </span>
                                 <span class="tweet-detail">
